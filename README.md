@@ -2,7 +2,7 @@
 
 My machine learning practice from [Deep-ML](https://www.deep-ml.com). Every solution here was written by hand.
 
-**62** solved · 60 problems · 0 labs · 0 math · 2 intuition
+**63** solved · 61 problems · 0 labs · 0 math · 2 intuition
 
 ![Coverage](./coverage.svg)
 
@@ -67,6 +67,7 @@ My machine learning practice from [Deep-ML](https://www.deep-ml.com). Every solu
 | [Random Forest Fit from Scratch](https://www.deep-ml.com/problems/807) | medium | 2026-11-30 | [solution](problems/0807-random-forest-fit-from-scratch) |
 | [Simple Convolutional 2D Layer](https://www.deep-ml.com/problems/41) | medium | 2026-11-30 | [solution](problems/0041-simple-convolutional-2d-layer) |
 | [Single Neuron with Backpropagation](https://www.deep-ml.com/problems/25) | medium | 2026-11-30 | [solution](problems/0025-single-neuron-with-backpropagation) |
+| [The Pattern Weaver's Code](https://www.deep-ml.com/problems/89) | medium | 2026-11-30 | [solution](problems/0089-the-pattern-weaver-s-code) |
 | [Decision Tree Learning](https://www.deep-ml.com/problems/20) | hard | 2026-11-30 | [solution](problems/0020-decision-tree-learning) |
 | [GPT-2 Text Generation](https://www.deep-ml.com/problems/88) | hard | 2026-11-30 | [solution](problems/0088-gpt-2-text-generation) |
 | [Implement a Simple RNN with Backpropagation Through Time (BPTT)](https://www.deep-ml.com/problems/62) | hard | 2026-11-30 | [solution](problems/0062-implement-a-simple-rnn-with-backpropagation-through-time-bptt) |
