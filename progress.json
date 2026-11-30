@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T23:37:30.193Z",
+  "generated_at": "2026-11-30T23:40:00.025Z",
   "items": {
     "problem:21": {
       "kind": "problem",
@@ -1040,6 +1040,19 @@
       "last_pushed_at": "2026-11-30T23:37:29.520Z",
       "language": "python",
       "lines": 28
+    },
+    "problem:1234": {
+      "kind": "problem",
+      "id": "1234",
+      "title": "One SGD Update Step",
+      "difficulty": "easy",
+      "category": "Pytorch",
+      "url": "https://www.deep-ml.com/problems/1234",
+      "path": "problems/1234-one-sgd-update-step",
+      "first_solved_at": "2026-11-30T23:39:59.463Z",
+      "last_pushed_at": "2026-11-30T23:39:59.463Z",
+      "language": "python",
+      "lines": 15
     }
   }
 }
