@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T23:23:26.787Z",
+  "generated_at": "2026-11-30T23:35:21.367Z",
   "items": {
     "problem:21": {
       "kind": "problem",
@@ -1001,6 +1001,19 @@
       "last_pushed_at": "2026-11-30T23:23:26.091Z",
       "language": "python",
       "lines": 20
+    },
+    "lab:3480fd6b-ee7a-4afd-ba4b-5c934aeab10b": {
+      "kind": "lab",
+      "id": "3480fd6b-ee7a-4afd-ba4b-5c934aeab10b",
+      "title": "MLP with Dropout and BatchNorm",
+      "difficulty": "medium",
+      "category": "PyTorch Fundamentals",
+      "url": "https://www.deep-ml.com/labs/3480fd6b-ee7a-4afd-ba4b-5c934aeab10b",
+      "path": "labs/3480fd6b-ee7a-4afd-ba4b-5c934aeab10b-mlp-with-dropout-and-batchnorm",
+      "first_solved_at": "2026-11-30T23:35:20.295Z",
+      "last_pushed_at": "2026-11-30T23:35:20.295Z",
+      "language": "python",
+      "lines": 54
     }
   }
 }
