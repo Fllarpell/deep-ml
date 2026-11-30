@@ -9,5 +9,9 @@ def simple_conv2d(input_matrix: torch.Tensor, kernel: torch.Tensor, padding: int
     padding: int, zero-padding on all sides
     stride: int, stride of the convolution
     """
-    # Hint: conv2d expects input of shape (N, C, H, W) and weight of shape (out_channels, in_channels, kH, kW)
-    pass
+    x = input_matrix.to(dtype=torch.float32).unsqueeze(0).unsqueeze(0)
+    w = kernel.to(dtype=torch.float32).unsqueeze(0).unsqueeze(0)
+
+    out = F.conv2d(x, w, stride=stride, padding=padding)
+
+    return out.squeeze(0).squeeze(0)
