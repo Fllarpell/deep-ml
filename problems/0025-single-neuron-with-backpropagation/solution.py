@@ -1,32 +1,48 @@
-import numpy as np
+import torch
+import torch.nn as nn
 
-def train_neuron(features: np.ndarray, labels: np.ndarray, initial_weights: np.ndarray, initial_bias: float, learning_rate: float, epochs: int) -> (np.ndarray, float, list[float]):
-    X = np.asarray(features, dtype=float)
-    y = np.asarray(labels, dtype=float)
-    weights = np.array(initial_weights, dtype=float)
-    bias = float(initial_bias)
-    mse_values = []
+def train_neuron(features: torch.Tensor, labels: torch.Tensor, initial_weights: torch.Tensor, initial_bias: float, learning_rate: float, epochs: int) -> tuple[list[float], float, list[float]]:
+    """
+    Simulates a single neuron with sigmoid activation and trains it using
+    backpropagation with MSE loss via SGD.
+
+    Args:
+        features: Input feature tensor of shape (n_samples, n_features)
+        labels: Binary label tensor of shape (n_samples,)
+        initial_weights: Initial weight tensor of shape (n_features,)
+        initial_bias: Initial bias scalar
+        learning_rate: Learning rate for SGD
+        epochs: Number of training epochs
+
+    Returns:
+        Tuple of (updated_weights, updated_bias, mse_values) all rounded to 4 decimal places
+    """
+    X = features.detach().clone().to(dtype=torch.float64)
+    y = labels.detach().clone().to(dtype=torch.float64)
     
-    n_samples = len(y)
+    weights = initial_weights.detach().clone().to(dtype=torch.float64).requires_grad_(True)
+    bias = torch.tensor(float(initial_bias), dtype=torch.float64, requires_grad=True)
+    
+    criterion = nn.MSELoss()
+    mse_values = []
     
     for _ in range(epochs):
         z = X @ weights + bias
-        predictions = 1.0 / (1.0 + np.exp(-z))
+        predictions = torch.sigmoid(z)
         
-        mse = np.mean((predictions - y) ** 2)
-        mse_values.append(round(float(mse), 4))
+        loss = criterion(predictions, y)
+        mse_values.append(round(loss.item(), 4))
         
-        errors = predictions - y
-        sigmoid_grad = predictions * (1.0 - predictions)
-        delta = (2.0 / n_samples) * errors * sigmoid_grad
+        loss.backward()
         
-        grad_w = X.T @ delta
-        grad_b = np.sum(delta)
-        
-        weights -= learning_rate * grad_w
-        bias -= learning_rate * grad_b
-        
-    updated_weights = [round(float(w), 4) for w in weights]
-    updated_bias = round(float(bias), 4)
+        with torch.no_grad():
+            weights -= learning_rate * weights.grad
+            bias -= learning_rate * bias.grad
+            
+            weights.grad.zero_()
+            bias.grad.zero_()
+            
+    updated_weights = [round(w, 4) for w in weights.detach().tolist()]
+    updated_bias = round(bias.item(), 4)
     
     return updated_weights, updated_bias, mse_values
