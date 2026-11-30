@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T22:37:54.789Z",
+  "generated_at": "2026-11-30T22:39:06.788Z",
   "items": {
     "problem:21": {
       "kind": "problem",
@@ -817,6 +817,19 @@
       "path": "problems/0089-the-pattern-weaver-s-code",
       "first_solved_at": "2026-11-30T22:37:54.120Z",
       "last_pushed_at": "2026-11-30T22:37:54.120Z",
+      "language": "python",
+      "lines": 18
+    },
+    "problem:85": {
+      "kind": "problem",
+      "id": "85",
+      "title": "Positional Encoding Calculator",
+      "difficulty": "hard",
+      "category": "Deep Learning",
+      "url": "https://www.deep-ml.com/problems/85",
+      "path": "problems/0085-positional-encoding-calculator",
+      "first_solved_at": "2026-11-30T22:39:06.070Z",
+      "last_pushed_at": "2026-11-30T22:39:06.070Z",
       "language": "python",
       "lines": 18
     }
