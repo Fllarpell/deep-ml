@@ -1,60 +1,80 @@
-import torch
-import torch.nn as nn
+import numpy as np
 
-class SimpleRNN(nn.Module):
-    def __init__(self, input_size: int, hidden_size: int, output_size: int):
+class SimpleRNN:
+    def __init__(self, input_size, hidden_size, output_size):
         """
-        Initializes the RNN with random weights and zero biases using PyTorch modules.
+        Initializes the RNN with random weights and zero biases.
         """
-        super(SimpleRNN, self).__init__()
         self.hidden_size = hidden_size
-        self.rnn_cell = nn.RNNCell(input_size, hidden_size, nonlinearity='tanh')
-        self.fc = nn.Linear(hidden_size, output_size)
+        self.W_xh = np.random.randn(hidden_size, input_size)*0.01
+        self.W_hh = np.random.randn(hidden_size, hidden_size)*0.01
+        self.W_hy = np.random.randn(output_size, hidden_size)*0.01
+        self.b_h = np.zeros((hidden_size, 1))
+        self.b_y = np.zeros((output_size, 1))
 
-        nn.init.normal_(self.rnn_cell.weight_ih, mean=0.0, std=0.01)
-        nn.init.normal_(self.rnn_cell.weight_hh, mean=0.0, std=0.01)
-        nn.init.zeros_(self.rnn_cell.bias_ih)
-        nn.init.zeros_(self.rnn_cell.bias_hh)
-        nn.init.normal_(self.fc.weight, mean=0.0, std=0.01)
-        nn.init.zeros_(self.fc.bias)
-
-        self.optimizer = None
-
-    def forward(self, x: torch.Tensor) -> torch.Tensor:
+    def forward(self, x):
         """
         Forward pass through the RNN for a given sequence of inputs.
         """
-        x = x.to(dtype=self.fc.weight.dtype)
-        T = x.shape[0]
+        x = np.asarray(x, dtype=float)
+        T, input_size = x.shape
         
-        h = torch.zeros(1, self.hidden_size, dtype=x.dtype, device=x.device)
-        outputs = []
+        self.h_states = [np.zeros((self.hidden_size, 1))]
+        self.y_preds = []
         
+        h = self.h_states[0]
         for t in range(T):
-            x_t = x[t].unsqueeze(0)
-            h = self.rnn_cell(x_t, h)
-            y_t = self.fc(h)
-            outputs.append(y_t.squeeze(0).unsqueeze(-1))
+            x_t = x[t].reshape(input_size, 1)
+            h = np.tanh(self.W_xh @ x_t + self.W_hh @ h + self.b_h)
+            y_t = self.W_hy @ h + self.b_y
             
-        self.last_outputs = torch.stack(outputs, dim=0)
-        return self.last_outputs
+            self.h_states.append(h)
+            self.y_preds.append(y_t)
+            
+        return np.array(self.y_preds)
 
-    def backward(self, x: torch.Tensor, y: torch.Tensor, learning_rate: float) -> None:
+    def backward(self, x, y, learning_rate):
         """
         Backpropagation through time to adjust weights based on error gradient.
-        Loss: 0.5 * sum of squared errors over all time steps, followed by one plain SGD step
-        (no momentum) on every parameter of self.rnn_cell and self.fc.
         """
-        y_pred = self.forward(x)
-        y_true = y.to(dtype=y_pred.dtype, device=y_pred.device).reshape_as(y_pred)
+        x = np.asarray(x, dtype=float)
+        y = np.asarray(y, dtype=float)
+        T, input_size = x.shape
+        output_size = self.b_y.shape[0]
         
-        loss = 0.5 * torch.sum((y_pred - y_true) ** 2)
+        dW_xh = np.zeros_like(self.W_xh)
+        dW_hh = np.zeros_like(self.W_hh)
+        dW_hy = np.zeros_like(self.W_hy)
+        db_h = np.zeros_like(self.b_h)
+        db_y = np.zeros_like(self.b_y)
         
-        self.zero_grad()
+        dh_next = np.zeros((self.hidden_size, 1))
         
-        loss.backward()
-        
-        with torch.no_grad():
-            for param in self.parameters():
-                if param.grad is not None:
-                    param -= learning_rate * param.grad
+        for t in reversed(range(T)):
+            x_t = x[t].reshape(input_size, 1)
+            y_true_t = y[t].reshape(output_size, 1)
+            
+            h_t = self.h_states[t + 1]
+            h_prev = self.h_states[t]
+            y_pred_t = self.y_preds[t]
+            
+            dy = y_pred_t - y_true_t
+            
+            dW_hy += dy @ h_t.T
+            db_y += dy
+            
+            dh = self.W_hy.T @ dy + dh_next
+            
+            dh_raw = (1.0 - h_t ** 2) * dh
+            
+            dW_xh += dh_raw @ x_t.T
+            dW_hh += dh_raw @ h_prev.T
+            db_h += dh_raw
+            
+            dh_next = self.W_hh.T @ dh_raw
+            
+        self.W_xh -= learning_rate * dW_xh
+        self.W_hh -= learning_rate * dW_hh
+        self.W_hy -= learning_rate * dW_hy
+        self.b_h -= learning_rate * db_h
+        self.b_y -= learning_rate * db_y
