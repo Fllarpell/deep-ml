@@ -2,7 +2,7 @@
 
 My machine learning practice from [Deep-ML](https://www.deep-ml.com). Every solution here was written by hand.
 
-**36** solved · 36 problems · 0 labs · 0 math
+**37** solved · 37 problems · 0 labs · 0 math
 
 ![Coverage](./coverage.svg)
 
@@ -47,6 +47,7 @@ My machine learning practice from [Deep-ML](https://www.deep-ml.com). Every solu
 | [Principal Component Analysis (PCA) Implementation](https://www.deep-ml.com/problems/19) | medium | 2026-11-26 | [solution](problems/0019-principal-component-analysis-pca-implementation) |
 | [Random Forest Fit from Scratch](https://www.deep-ml.com/problems/807) | medium | 2026-11-30 | [solution](problems/0807-random-forest-fit-from-scratch) |
 | [Decision Tree Learning](https://www.deep-ml.com/problems/20) | hard | 2026-11-30 | [solution](problems/0020-decision-tree-learning) |
+| [Implement AdaBoost Fit Method](https://www.deep-ml.com/problems/38) | hard | 2026-11-30 | [solution](problems/0038-implement-adaboost-fit-method) |
 | [Pegasos Kernel SVM Implementation](https://www.deep-ml.com/problems/21) | hard | 2026-11-26 | [solution](problems/0021-pegasos-kernel-svm-implementation) |
 
 ---
