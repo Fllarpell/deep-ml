@@ -2,7 +2,7 @@
 
 My machine learning practice from [Deep-ML](https://www.deep-ml.com). Every solution here was written by hand.
 
-**81** solved · 77 problems · 2 labs · 0 math · 2 intuition
+**82** solved · 78 problems · 2 labs · 0 math · 2 intuition
 
 ![Coverage](./coverage.svg)
 
@@ -78,6 +78,7 @@ My machine learning practice from [Deep-ML](https://www.deep-ml.com). Every solu
 | [Numerically Stable Softmax](https://www.deep-ml.com/problems/1227) | medium | 2026-11-30 | [solution](problems/1227-numerically-stable-softmax) |
 | [Principal Component Analysis (PCA) Implementation](https://www.deep-ml.com/problems/19) | medium | 2026-11-26 | [solution](problems/0019-principal-component-analysis-pca-implementation) |
 | [Random Forest Fit from Scratch](https://www.deep-ml.com/problems/807) | medium | 2026-11-30 | [solution](problems/0807-random-forest-fit-from-scratch) |
+| [SGD with Momentum Step](https://www.deep-ml.com/problems/1235) | medium | 2026-11-30 | [solution](problems/1235-sgd-with-momentum-step) |
 | [Simple Convolutional 2D Layer](https://www.deep-ml.com/problems/41) | medium | 2026-11-30 | [solution](problems/0041-simple-convolutional-2d-layer) |
 | [Single Neuron with Backpropagation](https://www.deep-ml.com/problems/25) | medium | 2026-11-30 | [solution](problems/0025-single-neuron-with-backpropagation) |
 | [The Pattern Weaver's Code](https://www.deep-ml.com/problems/89) | medium | 2026-11-30 | [solution](problems/0089-the-pattern-weaver-s-code) |

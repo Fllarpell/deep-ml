@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T23:40:00.025Z",
+  "generated_at": "2026-11-30T23:40:32.948Z",
   "items": {
     "problem:21": {
       "kind": "problem",
@@ -1053,6 +1053,19 @@
       "last_pushed_at": "2026-11-30T23:39:59.463Z",
       "language": "python",
       "lines": 15
+    },
+    "problem:1235": {
+      "kind": "problem",
+      "id": "1235",
+      "title": "SGD with Momentum Step",
+      "difficulty": "medium",
+      "category": "Pytorch",
+      "url": "https://www.deep-ml.com/problems/1235",
+      "path": "problems/1235-sgd-with-momentum-step",
+      "first_solved_at": "2026-11-30T23:40:32.261Z",
+      "last_pushed_at": "2026-11-30T23:40:32.261Z",
+      "language": "python",
+      "lines": 19
     }
   }
 }
