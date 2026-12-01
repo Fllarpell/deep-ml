@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-01T00:05:37.230Z",
+  "generated_at": "2026-12-01T00:09:30.373Z",
   "items": {
     "problem:21": {
       "kind": "problem",
@@ -1131,6 +1131,19 @@
       "last_pushed_at": "2026-12-01T00:05:36.533Z",
       "language": "python",
       "lines": 70
+    },
+    "lab:3": {
+      "kind": "lab",
+      "id": "3",
+      "title": "MNIST: Design Your Own Pytorch Optimizer",
+      "difficulty": "medium",
+      "category": "Optimizers",
+      "url": "https://www.deep-ml.com/labs/3",
+      "path": "labs/0003-mnist-design-your-own-pytorch-optimizer",
+      "first_solved_at": "2026-12-01T00:09:29.717Z",
+      "last_pushed_at": "2026-12-01T00:09:29.717Z",
+      "language": "python",
+      "lines": 71
     }
   }
 }
